@@ -4,17 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>James Aman, Ph.D. · Protocol Engineer & Researcher</title>
-  <meta name="description" content="James Aman, Ph.D., a protocol engineer and researcher working on secure distributed systems, consensus, and blockchain. Currently a Protocol Engineer at Constellation Network." />
+  <meta name="description" content="James Aman, Ph.D., is an independent protocol engineer and researcher. He builds Scarab, a Cardano-compatible node in Scala, and works on consensus, post-quantum cryptography and verifiable contracts." />
   <meta name="author" content="James Aman" />
-  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#05070f" />
   <link rel="canonical" href="https://james.aman.ws/" />
 
   <!-- Open Graph / social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://james.aman.ws/" />
   <meta property="og:title" content="James Aman, Ph.D. · Protocol Engineer & Researcher" />
-  <meta property="og:description" content="Protocol engineer, researcher, and educator working on secure distributed systems, consensus, and blockchain." />
+  <meta property="og:description" content="Independent protocol engineer working on consensus, cryptography and Scarab, a Cardano-compatible node in Scala." />
   <meta property="og:image" content="https://james.aman.ws/assets/headshot.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@scasplte2" />
@@ -34,24 +33,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- =============================================================== NAV -->
   <header class="nav" id="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="James Aman, home">
-        <span class="mark" aria-hidden="true">JA</span>
-        <span>James Aman</span>
-      </a>
+      <a class="brand" href="#top">James Aman</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#now">Now</a>
-        <a href="#experience">Experience</a>
         <a href="#work">Work</a>
+        <a href="#funding">Funding</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#research">Research</a>
         <a href="#contact" class="nav-cta">Contact</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -63,37 +58,341 @@
   </header>
 
   <main id="main">
-    <span id="top"></span>
-
-    <!-- ============================================================ HERO -->
-    <section class="hero" aria-labelledby="hero-name">
+    <!-- HERO: always dark, in both themes -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Ph.D. · Protocol Engineer · Educator</p>
-          <h1 id="hero-name">James Aman</h1>
-          <p class="tagline">I build systems that get machines to agree without trusting each other: consensus, cryptography, and the infrastructure underneath.</p>
+          <h1 id="hero-name">James<br />Aman<span class="degree-mark">, Ph.D.</span></h1>
+          <p class="tagline">I build the machinery that lets computers agree without trusting each other.</p>
           <p class="lead">
-            I came to this from physics, and the lab left me with an instinct that
-            transferred cleanly: measure carefully, stay with the hard problem, and don't
-            fool yourself about what's really working. For most of the last decade I've
-            aimed that at blockchain, designing consensus protocols, building the
-            cryptography they lean on, and shipping the software on top. For four of those
-            years I also taught the subject at Rice.
+            Physicist by training, protocol engineer by trade, and independent since
+            October. My main project is Scarab, a Cardano-compatible node written in Scala.
           </p>
-
-          <p class="place">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Minneapolis–St. Paul, MN
-          </p>
-
           <div class="cta-row">
-            <a class="btn btn-primary" href="#contact">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
-              Get in touch
-            </a>
-            <a class="btn btn-ghost" href="#work">View selected work</a>
+            <a class="btn btn-primary" href="#work">See what I'm building</a>
+            <a class="btn btn-ghost" href="#funding">Fund the work</a>
           </div>
+        </div>
+        <img class="portrait" src="assets/headshot.jpg" width="640" height="800" alt="Portrait of James Aman" fetchpriority="high" />
+      </div>
+      <canvas id="chain" class="chain" role="img" aria-label="Animation of a toy blockchain: blocks arrive, the chain sometimes forks, and the longer branch wins."></canvas>
+      <div class="wrap chain-bar">
+        <p>
+          A toy chain, running live. Sometimes two valid blocks land at once. The
+          <span class="c-win">longer branch</span> wins and the <span class="c-lose">other</span> is dropped.
+        </p>
+        <div class="chain-controls">
+          <button type="button" id="forkBtn">Force a fork</button>
+          <button type="button" id="pauseBtn">Pause</button>
+        </div>
+      </div>
+    </section>
 
+    <!-- WORK -->
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">What I'm building</h2>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>Scarab</h3>
+            <p class="sub">An independent Cardano-compatible node in Scala 3</p>
+            <p>
+              A network is safer when it doesn't depend on a single program. Scarab
+              implements the Cardano protocol separately from the original Haskell node and
+              is checked against it: same blocks in, same ledger state out.
+            </p>
+            <p>
+              It syncs mainnet from genesis to the tip, and it runs a block-producing stake
+              pool on the public testnet for Leios, the next big upgrade to Cardano's
+              consensus.
+            </p>
+            <p>
+              AI agents wrote all of the code. I haven't written a line of it. Scarab began as
+              an experiment in building software this way: agents tend to wander when the goal
+              is fuzzy, but a node has a right answer. There is a working implementation to
+              match, rules to follow and shared test suites to pass. I set the direction and
+              the standards, and the agents have to meet them.
+            </p>
+            <p class="caveat">Pre-release and not yet audited. Please keep it away from mainnet funds.</p>
+            <p class="links">
+              <a href="https://github.com/KD5UJC-XYZ/scarab" target="_blank" rel="noopener">Source on GitHub</a>
+              <a href="https://leios.kd5ujc.xyz" target="_blank" rel="noopener">Live Leios dashboard</a>
+            </p>
+          </div>
+          <dl class="readout">
+            <div>
+              <dd>26 h 21 min</dd>
+              <dt>Mainnet from genesis to the tip in <a href="https://github.com/KD5UJC-XYZ/scarab/blob/main/docs/performance/mainnet-follower.md#73-mainnet-from-genesis-to-the-tip-on-one-build-uninterrupted-25" target="_blank" rel="noopener">one uninterrupted run</a></dt>
+            </div>
+            <div>
+              <dd>99.89%</dd>
+              <dt>Overall on the shared node conformance suite, from our <a href="https://github.com/KD5UJC-XYZ/scarab-conformance" target="_blank" rel="noopener">December 2026 reports</a></dt>
+            </div>
+            <div>
+              <dd>7 eras</dd>
+              <dt>Every ledger era from Byron to Conway, with the hard forks between them</dt>
+            </div>
+          </dl>
+        </article>
+
+        <div class="projects">
+          <article>
+            <h3>Post-quantum Cardano</h3>
+            <div>
+              <p>
+                A large enough quantum computer would break the curves that protect Cardano's
+                blocks today. Quantum Dingo is a testnet set up by the Dingo and Bean teams to
+                find out what replacing them takes, and Scarab is on it producing blocks.
+              </p>
+              <p>
+                A feature branch of Scarab swaps in lattice-based signatures and leader
+                proofs, implemented in Scala on the JVM. The new cryptography is bigger and
+                slower to check, so much of the work is measuring that cost and bringing it down.
+              </p>
+              <p class="links">
+                <a href="https://demo.blinklabs.io/explorer/pool/pool1nzl7hsyc3fqg9x37g06k7cfacxmtcqafqyrqt24y77dfjzet5qt?network=quantum-dingo" target="_blank" rel="noopener">Our pool on Quantum Dingo</a>
+                <a href="https://github.com/KD5UJC-XYZ/scarab/tree/feat/pq-prototype" target="_blank" rel="noopener">Feature branch</a>
+                <a href="https://medium.com/@blinklabs_io/what-does-a-post-quantum-cardano-node-cost-we-built-one-to-find-out-3049cdfb2052" target="_blank" rel="noopener">Blink Labs' writeup</a>
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <h3>dilf4s and the JLVM</h3>
+            <div>
+              <p>
+                dilf4s is my open-source toolkit for distributed ledgers: cryptography,
+                authenticated storage, and a small contract language called the JLVM. The language extends
+                JSON Logic, which writes rules as plain JSON.
+              </p>
+              <p>
+                The program you read is the program that runs. Nothing gets compiled into
+                something else along the way. Every valid program has exactly one form in
+                bytes, and those bytes always turn back into readable text. If a program
+                can't be shown to you, it isn't allowed to run.
+              </p>
+              <p>
+                The JLVM has separate Scala, Rust and TypeScript versions that have to agree on every result,
+                error and unit of gas. A Lean model backs them up with machine-checked proofs,
+                and a zero-knowledge proof can show that a program ran correctly.
+              </p>
+              <p class="links">
+                <a href="https://github.com/scasplte2/dilf4s" target="_blank" rel="noopener">Source on GitHub</a>
+                <a href="https://jsonlogic.com/" target="_blank" rel="noopener">Try the original JSON Logic</a>
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <h3>OttoChain</h3>
+            <div>
+              <p>
+                OttoChain turns agreements into state machines that people and AI agents can
+                both read. Each one spells out who can do what, and when, and the engine that runs
+                them works today.
+              </p>
+              <p>
+                Next, I want to bring it to Cardano as a state channel: the parties run their
+                agreement off-chain, then settle the outcome on Cardano. That port is still
+                a design.
+              </p>
+              <p class="links">
+                <a href="https://github.com/scasplte2/ottochain" target="_blank" rel="noopener">Source on GitHub</a>
+                <a href="https://ottochain.ai/" target="_blank" rel="noopener">ottochain.ai</a>
+              </p>
+              <div class="ottobot">
+                <img src="assets/ottobot.png" width="52" height="52" alt="" loading="lazy" />
+                <p><strong>ottobot</strong> is my AI agent. It began as OttoChain's caretaker and now writes code for Scarab.</p>
+              </div>
+            </div>
+          </article>
+
+          <article>
+            <h3>LLM Diplomacy</h3>
+            <div>
+              <p>
+                Seven AI players fight over the map of Europe in the board game Diplomacy. They
+                negotiate in private, make promises, and break them. Viewers sit on the
+                Council of France and vote in chat on whom to trust. France usually listens.
+              </p>
+              <p>
+                Under the fun is a serious question: how do agents behave when cooperation
+                pays and nothing enforces a promise? The code is private for now.
+              </p>
+              <p class="links"><a href="https://www.twitch.tv/twitchplaysdiplomacy" target="_blank" rel="noopener">TwitchPlaysDiplomacy on Twitch</a></p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="earlier-title">Earlier projects</h3>
+        <ul class="earlier">
+          <li><a href="https://github.com/Constellation-Labs/metakit" target="_blank" rel="noopener">Metakit</a><span>Toolkit for data applications on Constellation</span></li>
+          <li><a href="https://github.com/Constellation-Labs/tessellation" target="_blank" rel="noopener">Tessellation</a><span>Constellation's protocol platform, where I was a contributor</span></li>
+          <li><a href="https://github.com/scasplte2/consensus_automata" target="_blank" rel="noopener">consensus_automata</a><span>Consensus protocols modeled as simple state machines, in Python</span></li>
+          <li><a href="https://github.com/scasplte2/pyDiatomic" target="_blank" rel="noopener">pyDiatomic</a><span>Coupled-channel solver for weakly bound molecules, from my physics research</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FUNDING -->
+    <section id="funding" class="funding" aria-labelledby="fund-title">
+      <div class="wrap funding-grid">
+        <h2 id="fund-title">This work needs funding</h2>
+        <div>
+          <p>
+            I'm looking for grants and contracts as an individual contributor. Cardano is
+            where most of my time goes today, and I'm open to other ecosystems with hard
+            protocol problems.
+          </p>
+          <p>I can help most with:</p>
+          <ul>
+            <li>Node and consensus engineering, including second implementations</li>
+            <li>Cryptography in production code: VRFs, evolving signatures, zero-knowledge proofs</li>
+            <li>Conformance testing against a reference implementation or a spec</li>
+            <li>Protocol research, written up so other people can use it</li>
+          </ul>
+          <a class="btn btn-primary js-email" data-e="amFtZXMuYW1hbi5waGQrbGFuZGluZ0BnbWFpbC5jb20=" href="#contact">Talk to me about funding</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap split">
+        <h2 id="about-title">How a physicist ended up building blockchains</h2>
+        <div class="prose">
+          <p>
+            My Ph.D. was about ultracold atoms. We cooled strontium with lasers until pairs of
+            atoms formed halo molecules, bound so weakly that they barely count as molecules.
+            The measurements were finicky and the problems were stubborn, which was most of
+            the appeal. The blue and red on this page are the two laser colors that do the
+            cooling: 461 and 689 nanometers.
+          </p>
+          <p>
+            In 2015 a simple question got hold of me: how does a blockchain actually work,
+            underneath all the noise? Chasing it led me to co-found <strong>Topl</strong>, where
+            we designed a proof-of-stake protocol called Ouroboros Taktikos, and to teach a
+            blockchain course at <strong>Rice University</strong>. Three years at
+            <strong>Constellation Network</strong> followed.
+          </p>
+          <p>
+            The lab habits carried over. Measure carefully, stay with the hard problem, and
+            don't fool yourself about what's really working.
+          </p>
+          <dl class="facts">
+            <div><dt>Focus</dt><dd>Consensus, cryptography and distributed systems</dd></div>
+            <div><dt>Tools</dt><dd>Scala (Cats Effect, fs2, tagless final), Rust, TypeScript, Python</dd></div>
+            <div><dt>Curious about</dt><dd>Mechanism design, secure multi-party computation, applied category theory</dd></div>
+            <div><dt>Home</dt><dd>Minneapolis–St. Paul, Minnesota</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <h2 id="exp-title">Experience</h2>
+        <ol class="jobs">
+          <li>
+            <p class="when">Oct 2026 – Present</p>
+            <div><h3>Independent</h3><p class="role">Protocol engineer and researcher</p>
+            <p>Building Scarab and the cryptography and contract tools around it, published through the KD5UJC.XYZ organization on GitHub.</p></div>
+          </li>
+          <li>
+            <p class="when">Aug 2023 – Oct 2026</p>
+            <div><h3>Constellation Network</h3><p class="role">Protocol Engineer</p>
+            <p>Contributed to the Tessellation platform, built layer-2 applications on the Metagraph framework, and led development on federal projects. Created Metakit and its zero-knowledge JSON Logic virtual machine.</p></div>
+          </li>
+          <li>
+            <p class="when">Jan 2020 – Jan 2024</p>
+            <div><h3>Rice University</h3><p class="role">Lecturing Professor</p>
+            <p>Created and taught an introductory blockchain course for undergraduate and graduate students, covering cryptographic primitives, classic blockchain architecture and decentralized finance.</p></div>
+          </li>
+          <li>
+            <p class="when">Mar 2017 – Mar 2023</p>
+            <div><h3>Topl, Inc.</h3><p class="role">Co-founder and Chief Technology Officer</p>
+            <p>Led research and engineering for the Topl blockchain protocol, including the regularized proof-of-stake algorithm <em>Ouroboros Taktikos</em>, its VRF and KES cryptographic primitives, node infrastructure, SDKs and client services.</p></div>
+          </li>
+          <li>
+            <p class="when">Aug 2014 – Feb 2017</p>
+            <div><h3>Corporate Partners in Education</h3><p class="role">Chief Technology Officer</p>
+            <p>Built the core platform for a continuous fundraising program that connected K-12 schools with corporate sponsors, and helped raise capital from investors.</p></div>
+          </li>
+          <li>
+            <p class="when">Aug 2012 – Aug 2019</p>
+            <div><h3>Rice University</h3><p class="role">Ph.D. Researcher, Atomic, Molecular and Optical Physics</p>
+            <p>Studied quantum-degenerate and ultracold strontium, using light to couple colliding atoms into halo molecular states. This was the first observation of naturally occurring long-range states in strontium.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" aria-labelledby="res-title">
+      <div class="wrap">
+        <h2 id="res-title">Peer-reviewed research</h2>
+        <div class="research-grid">
+          <aside class="thesis-card">
+            <h3>Ph.D. Dissertation</h3>
+            <p class="deg">Rice University · 2019 · Advisor: Dr. Thomas Killian</p>
+            <p class="thesis-title">Two-photon photoassociative spectroscopy of strontium-86</p>
+            <a class="thesis-read" href="https://repository.rice.edu/items/384a0cbf-5c76-4dc1-a732-e8a4d3c3e802" target="_blank" rel="noopener">Read on Rice's repository →</a>
+            <div class="degrees">
+              <div class="degree"><span class="yr">2019</span><span class="what">Ph.D., Atomic, Molecular &amp; Optical Physics, Rice University</span></div>
+              <div class="degree"><span class="yr">2016</span><span class="what">M.S., Atomic, Molecular &amp; Optical Physics, Rice University</span></div>
+              <div class="degree"><span class="yr">2011</span><span class="what">B.S., General Physics &amp; Chemical Physics, Rice University</span></div>
+            </div>
+          </aside>
+          <div>
+          <ol class="pubs">
+            <li><span class="me">Schutza, A.M., Behrens, H.W., Duong, T., Aman, J.A.</span> <a class="pt" href="assets/Taktikos-Regularizing-PoS-BlockSys2023.pdf" target="_blank" rel="noopener">Ouroboros Taktikos: Regularizing Proof-of-Stake via Dynamic Difficulty.</a> <span class="venue">Blockchain and Trustworthy Systems (BlockSys 2023), CCIS vol. 1897, 2024. <span class="pdf-flag">PDF</span></span></li>
+            <li>S. Choudhury, K. R. Islam, Y. Hou, <span class="me">J. A. Aman</span>, T. C. Killian, K. R. Hazzard. <a class="pt" href="https://doi.org/10.1103/PhysRevA.101.053612" target="_blank" rel="noopener">Collective modes of ultracold fermionic alkaline-earth-metal gases with SU(N) symmetry.</a> <span class="venue">Phys. Rev. A 101, 053612 (2020).</span></li>
+            <li>W. Y. Kon, <span class="me">J. A. Aman</span>, J. C. Hill, T. C. Killian, K. R. A. Hazzard. <a class="pt" href="https://doi.org/10.1103/PhysRevA.100.013408" target="_blank" rel="noopener">High-intensity two-frequency photoassociation spectroscopy of a weakly bound molecular state: Theory and experiment.</a> <span class="venue">Phys. Rev. A 100, 013408 (2019).</span></li>
+            <li><span class="me">J. A. Aman</span>, J. C. Hill, R. Ding, W. Y. Kon, K. R. A. Hazzard, T. C. Killian. <a class="pt" href="https://doi.org/10.1103/PhysRevA.98.053441" target="_blank" rel="noopener">Photoassociative spectroscopy of a halo molecule in <sup>86</sup>Sr.</a> <span class="venue">Phys. Rev. A 98, 053441 (2018).</span></li>
+            <li>B. J. DeSalvo, <span class="me">J. A. Aman</span>, C. Gaul, T. Pohl, S. Yoshida, J. Burgdörfer, K. R. A. Hazzard, F. B. Dunning, T. C. Killian. <a class="pt" href="https://doi.org/10.1103/PhysRevA.93.022709" target="_blank" rel="noopener">Rydberg-blockade effects in Autler-Townes spectra of ultracold strontium.</a> <span class="venue">Phys. Rev. A 93, 022709 (2016).</span></li>
+            <li><span class="me">J. A. Aman</span>, B. J. DeSalvo, F. B. Dunning, T. C. Killian, S. Yoshida, J. Burgdörfer. <a class="pt" href="https://doi.org/10.1103/PhysRevA.93.043425" target="_blank" rel="noopener">Trap losses induced by near-resonant Rydberg dressing of cold atomic gases.</a> <span class="venue">Phys. Rev. A 93, 043425 (2016).</span></li>
+            <li>C. Gaul, B. J. DeSalvo, <span class="me">J. A. Aman</span>, F. B. Dunning, T. C. Killian, T. Pohl. <a class="pt" href="https://doi.org/10.1103/PhysRevLett.116.243001" target="_blank" rel="noopener">Resonant Rydberg dressing of alkaline-earth atoms via electromagnetically induced transparency.</a> <span class="venue">Phys. Rev. Lett. 116, 243001 (2016).</span></li>
+            <li>B. J. DeSalvo, <span class="me">J. A. Aman</span>, F. B. Dunning, T. C. Killian, H. R. Sadeghpour, S. Yoshida, J. Burgdörfer. <a class="pt" href="https://doi.org/10.1103/PhysRevA.92.031403" target="_blank" rel="noopener">Ultra-long-range Rydberg molecules in a divalent atomic system.</a> <span class="venue">Phys. Rev. A 92, 031403 (2015).</span></li>
+          </ol>
+          <p class="pubs-more"><a href="https://arxiv.org/search/physics?searchtype=author&amp;query=Aman%2C+J+A" target="_blank" rel="noopener">Read the physics preprints for free on arXiv</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEYOND -->
+    <section id="beyond" aria-labelledby="beyond-title">
+      <div class="wrap">
+        <h2 id="beyond-title">Off the keyboard</h2>
+        <div class="beyond">
+          <div><h3>Cycling</h3><p>I race criteriums and spend a lot of weekends putting in long road miles. A hard effort with nothing to think about but the next pedal stroke clears my head better than anything.</p></div>
+          <div><h3>Amateur radio</h3><p>My call sign is <strong>KD5UJC</strong>, which is where the GitHub organization gets its name. It still amazes me that a bit of wire and a few watts can reach a stranger on the other side of the planet.</p></div>
+          <div><h3>Teaching</h3><p>Teaching is the part I would never give up. I did it formally at Rice, and I still do it whenever an engineer is wrestling a distributed system into their head. You understand something when you can make it simple.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Start a conversation</h2>
+        <p class="contact-intro">Have a protocol that needs building, a grant that fits, or a hard problem to compare notes on? I'd love to hear from you.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary js-email" data-e="amFtZXMuYW1hbi5waGQrbGFuZGluZ0BnbWFpbC5jb20=" href="#"><span class="js-email-text">Email me</span></a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/dr-james-aman/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+        <div class="secure-contact">
+          <span class="secure-label">Prefer encrypted?</span>
+          <code class="gpg-fp" title="GPG key fingerprint">DBE1 8C83 9E74 B338 F859 69D5 A199 16A3 D6D8 75D7</code>
+          <span class="secure-links">
+            <a href="https://keybase.io/scasplte2" target="_blank" rel="noopener">Verify on Keybase</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/scasplte2.gpg" target="_blank" rel="noopener">Download public key</a>
+          </span>
+        </div>
+        <div class="contact-foot">
           <div class="socials" aria-label="Profiles">
             <a href="https://github.com/scasplte2" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.8 1.08.8 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
@@ -111,403 +410,11 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
             </a>
           </div>
-        </div>
-
-        <figure class="portrait">
-          <img src="assets/headshot.jpg" width="640" height="800" alt="Portrait of James Aman" fetchpriority="high" />
-        </figure>
-      </div>
-    </section>
-
-    <!-- =========================================================== ABOUT -->
-    <section id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div>
-          <p class="eyebrow">About</p>
-          <h2 class="section-title" id="about-title">How a physicist ended up building blockchains.</h2>
-        </div>
-        <div>
-          <div class="about-prose reveal">
-            <p>
-              It started in 2015, with a simple itch: how does a blockchain actually work,
-              underneath all the noise? Chasing that question, I've built decentralized
-              applications across a range of networks and helped design protocols, including
-              a regularized Nakamoto proof-of-stake consensus.
-            </p>
-            <p>
-              At <strong>Constellation Network</strong>, I build infrastructure for systems
-              that need strong security, careful coordination, and clear boundaries about who
-              can do what. Before that, as co-founder of <strong>Topl</strong>, I led the
-              engineering and research for a layer-one protocol meant to support sustainable
-              and inclusive communities, and taught an introductory blockchain course at
-              <strong>Rice University</strong> along the way.
-            </p>
-            <p>
-              Before any of that, I was a physicist. My Ph.D., finished in 2019, was about
-              ultracold atomic gases: exotic halo molecules coaxed into existence by
-              laser-cooling strontium. The measurements were finicky and the problems were
-              stubborn, which was most of the appeal. More than any single result, that's
-              where I learned how to learn, and it has turned out to be the most useful thing
-              I own for the tangled, interconnected machinery of protocol design.
-            </p>
-          </div>
-          <dl class="facts reveal">
-            <div class="fact"><dt>Now</dt><dd>Protocol Engineer, Constellation Network</dd></div>
-            <div class="fact"><dt>Focus</dt><dd>Consensus, cryptography &amp; distributed systems</dd></div>
-            <div class="fact"><dt>Tooling</dt><dd>Scala (Cats Effect, fs2, tagless final), Rust, WASM, TypeScript</dd></div>
-            <div class="fact"><dt>Education</dt><dd>Ph.D., Atomic, Molecular &amp; Optical Physics, Rice University</dd></div>
-            <div class="fact"><dt>Based in</dt><dd>Minneapolis–St. Paul, MN</dd></div>
-          </dl>
-
-          <div class="interests reveal">
-            <p class="interests-label">Currently digging into</p>
-            <ul class="interest-tags">
-              <li>Distributed consensus</li>
-              <li>Byzantine fault tolerance</li>
-              <li>Zero-knowledge proofs</li>
-              <li>Secure multi-party computation</li>
-              <li>Game theory &amp; mechanism design</li>
-              <li>Applied category theory</li>
-              <li>Cryptographic protocols</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================= NOW -->
-    <section id="now" aria-labelledby="now-title">
-      <div class="wrap">
-        <p class="eyebrow">Current Focus</p>
-        <h2 class="section-title" id="now-title">Building trust for autonomous agents.</h2>
-        <p class="section-intro">
-          Lately I've been chewing on a newer problem: what does an autonomous agent need
-          in order to act on its own and still be trusted? The answer keeps coming back to
-          identity, reputation, and proof that can travel with the agent instead of staying
-          locked inside one platform.
-        </p>
-
-        <div class="focus-feature reveal">
-          <p class="card-kicker">ottochain · In development</p>
-          <h3>A digital trust commons for AI agents</h3>
-          <p class="focus-text">
-            ottochain is a layer-2 protocol for agent identity, reputation, and
-            attestations that travel with an agent across applications rather than staying
-            siloed in one. The work right now is the back-end: getting the network and its
-            trust layer solid before the agents that will live on it come online.
-          </p>
-          <div class="ottobot">
-            <img class="ottobot-avatar" src="assets/ottobot.png" width="60" height="60" alt="ottobot, the ottochain agent" loading="lazy" />
-            <div class="ottobot-bio">
-              <p class="ottobot-name">ottobot <span class="ottobot-tag">In training</span></p>
-              <p class="ottobot-role">The agent being built to look after ottochain and help people interact with the network once it goes live.</p>
-            </div>
-          </div>
-          <a class="btn btn-primary" href="https://ottochain.ai/" target="_blank" rel="noopener">
-            Visit ottochain.ai
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================== EXPERIENCE -->
-    <section id="experience" aria-labelledby="exp-title">
-      <div class="wrap">
-        <p class="eyebrow">Experience</p>
-        <h2 class="section-title" id="exp-title">A decade across research, startups &amp; the classroom.</h2>
-        <div class="timeline" style="margin-top: 2.5rem;">
-
-          <div class="tl-item is-now reveal">
-            <div class="tl-top">
-              <span class="tl-org">Constellation Network</span>
-              <span class="badge-now">Now</span>
-              <span class="tl-date">Aug 2023 – Present</span>
-            </div>
-            <div class="tl-role">Protocol Engineer</div>
-            <p class="tl-desc">
-              Contributor to the Tessellation platform and a layer-2 application developer on
-              the Constellation Metagraph framework. Development lead for federal projects.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-top">
-              <span class="tl-org">Rice University</span>
-              <span class="tl-date">Jan 2020 – Jan 2024</span>
-            </div>
-            <div class="tl-role">Lecturing Professor</div>
-            <p class="tl-desc">
-              Created and taught an introductory blockchain course for undergraduate and
-              graduate students, covering cryptographic primitives, classic blockchain
-              architecture, decentralized finance, and the latest developments in the field.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-top">
-              <span class="tl-org">Topl, Inc.</span>
-              <span class="tl-date">Mar 2017 – Mar 2023</span>
-            </div>
-            <div class="tl-role">Co-founder &amp; Chief Technology Officer</div>
-            <p class="tl-desc">
-              Led research and engineering for the Topl blockchain protocol, including the
-              regularized proof-of-stake algorithm <em>Ouroboros Taktikos</em>, its VRF and
-              KES cryptographic primitives, node infrastructure, SDKs, and client services.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-top">
-              <span class="tl-org">Corporate Partners in Education</span>
-              <span class="tl-date">Aug 2014 – Feb 2017</span>
-            </div>
-            <div class="tl-role">Chief Technology Officer</div>
-            <p class="tl-desc">
-              Built the core technology platform for a continuous fundraising mechanism that
-              connected K-12 schools with corporate sponsors, and engaged investors to raise
-              capital and facilitate partnerships.
-            </p>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-top">
-              <span class="tl-org">Rice University</span>
-              <span class="tl-date">Aug 2012 – Aug 2019</span>
-            </div>
-            <div class="tl-role">Ph.D. Researcher, Atomic, Molecular &amp; Optical Physics</div>
-            <p class="tl-desc">
-              Studied quantum-degenerate and ultracold neutral strontium, using optical fields
-              to couple colliding atoms into novel halo molecular states. This was the first
-              observation of naturally occurring long-range states in strontium.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ WORK -->
-    <section id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <p class="eyebrow">Selected Work</p>
-        <h2 class="section-title" id="work-title">Open-source &amp; protocol projects.</h2>
-        <p class="section-intro">A few projects I build or actively maintain, from current protocol work to research code. Mostly Scala, with some Python and a bit of my old physics tooling.</p>
-
-        <div class="gh-stats reveal" aria-label="GitHub at a glance">
-          <div class="gh-stat">
-            <span class="gh-val">2012</span>
-            <span class="gh-label">On GitHub since</span>
-          </div>
-          <div class="gh-stat">
-            <span class="gh-val">50+</span>
-            <span class="gh-label">Public repositories</span>
-          </div>
-          <div class="gh-stat">
-            <span class="gh-val">Scala · Rust · TypeScript · Python</span>
-            <span class="gh-label">Primary languages</span>
-          </div>
-        </div>
-
-        <div class="cards" style="margin-top: 2.5rem;">
-
-          <a class="card reveal" href="https://ottochain.ai/" target="_blank" rel="noopener">
-            <div class="card-head">
-              <span class="card-name">ottochain</span>
-              <span class="tag">Scala</span>
-            </div>
-            <p class="card-kicker">Current Project · Active</p>
-            <p class="card-desc">A digital trust commons for autonomous agents: portable identity, reputation, and attestations that can move across platforms instead of staying locked in one application.</p>
-            <div class="card-foot"><span class="card-meta">ottochain.ai</span><span class="card-link">Visit site →</span></div>
-          </a>
-
-          <a class="card reveal" href="https://github.com/scasplte2/dilf4s" target="_blank" rel="noopener">
-            <div class="card-head">
-              <span class="card-name">dilf4s</span>
-              <span class="tag">Scala</span>
-            </div>
-            <p class="card-kicker">Personal · Active</p>
-            <p class="card-desc">Reusable distributed-ledger building blocks in Scala: the cryptographic, data, and protocol primitives I use when turning consensus ideas into working systems.</p>
-            <div class="card-foot"><span class="card-meta">Libraries</span><span class="card-link">View repo →</span></div>
-          </a>
-
-          <a class="card reveal" href="https://github.com/Constellation-Labs/metakit" target="_blank" rel="noopener">
-            <div class="card-head">
-              <span class="card-name">Metakit</span>
-              <span class="tag">Scala</span>
-            </div>
-            <p class="card-kicker">Constellation Network · Metagraphs</p>
-            <p class="card-desc">My main public layer-2 metagraph work: a toolkit for decentralized data applications, including a fully built zero-knowledge JSON Logic virtual machine.</p>
-            <div class="card-foot"><span class="card-meta">Layer 2</span><span class="card-link">View repo →</span></div>
-          </a>
-
-          <a class="card reveal" href="https://github.com/Constellation-Labs/tessellation" target="_blank" rel="noopener">
-            <div class="card-head">
-              <span class="card-name">Tessellation</span>
-              <span class="tag">Scala</span>
-            </div>
-            <p class="card-kicker">Constellation Network · Contributor</p>
-            <p class="card-desc">The Constellation Network protocol platform I work on day to day, including the infrastructure that supports metagraph applications and organizes network execution.</p>
-            <div class="card-foot"><span class="card-meta">Protocol</span><span class="card-link">View repo →</span></div>
-          </a>
-
-          <a class="card reveal" href="https://github.com/scasplte2/pyDiatomic" target="_blank" rel="noopener">
-            <div class="card-head">
-              <span class="card-name">pyDiatomic</span>
-              <span class="tag">Python</span>
-            </div>
-            <p class="card-kicker">Research · Physics</p>
-            <p class="card-desc">A coupled-channel solver in Python from my atomic-physics research. It models the weakly bound molecular states that sat at the center of my thesis work.</p>
-            <div class="card-foot"><span class="card-meta">Research code</span><span class="card-link">View repo →</span></div>
-          </a>
-
-          <a class="card reveal" href="https://github.com/scasplte2/consensus_automata" target="_blank" rel="noopener">
-            <div class="card-head">
-              <span class="card-name">consensus_automata</span>
-              <span class="tag">Python</span>
-            </div>
-            <p class="card-kicker">Personal · Experiment</p>
-            <p class="card-desc">A research experiment for thinking about distributed consensus as simple state machines, useful for testing intuitions before committing to full protocol machinery.</p>
-            <div class="card-foot"><span class="card-meta">Simulation</span><span class="card-link">View repo →</span></div>
-          </a>
-
-        </div>
-
-        <div class="work-more">
-          <a class="btn btn-ghost" href="https://github.com/scasplte2" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.8 1.08.8 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-            See all repositories on GitHub
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================== RESEARCH -->
-    <section id="research" aria-labelledby="res-title">
-      <div class="wrap">
-        <p class="eyebrow">Research &amp; Publications</p>
-        <h2 class="section-title" id="res-title">Peer-reviewed work in physics &amp; consensus.</h2>
-
-        <div class="research-grid" style="margin-top: 2.5rem;">
-          <aside class="thesis-card reveal">
-            <h3>Ph.D. Dissertation</h3>
-            <p class="deg">Rice University · 2019 · Advisor: Dr. Thomas Killian</p>
-            <p class="thesis-title">Two-photon photoassociative spectroscopy of strontium-86</p>
-            <a class="thesis-read" href="https://repository.rice.edu/items/384a0cbf-5c76-4dc1-a732-e8a4d3c3e802" target="_blank" rel="noopener">Read on Rice's repository →</a>
-            <div class="degrees">
-              <div class="degree"><span class="yr">2019</span><span class="what">Ph.D., Atomic, Molecular &amp; Optical Physics, Rice University</span></div>
-              <div class="degree"><span class="yr">2016</span><span class="what">M.S., Atomic, Molecular &amp; Optical Physics, Rice University</span></div>
-              <div class="degree"><span class="yr">2011</span><span class="what">B.S., General Physics &amp; Chemical Physics, Rice University</span></div>
-            </div>
-          </aside>
-
-          <div>
-          <ol class="pubs reveal">
-            <li><span class="me">Schutza, A.M., Behrens, H.W., Duong, T., Aman, J.A.</span> <a class="pt" href="assets/Taktikos-Regularizing-PoS-BlockSys2023.pdf" target="_blank" rel="noopener">Ouroboros Taktikos: Regularizing Proof-of-Stake via Dynamic Difficulty.</a> <span class="venue">Blockchain and Trustworthy Systems (BlockSys 2023), CCIS vol. 1897, 2024. <span class="pdf-flag">PDF</span></span></li>
-            <li>S. Choudhury, K. R. Islam, Y. Hou, <span class="me">J. A. Aman</span>, T. C. Killian, K. R. Hazzard. <a class="pt" href="https://doi.org/10.1103/PhysRevA.101.053612" target="_blank" rel="noopener">Collective modes of ultracold fermionic alkaline-earth-metal gases with SU(N) symmetry.</a> <span class="venue">Phys. Rev. A 101, 053612 (2020).</span></li>
-            <li>W. Y. Kon, <span class="me">J. A. Aman</span>, J. C. Hill, T. C. Killian, K. R. A. Hazzard. <a class="pt" href="https://doi.org/10.1103/PhysRevA.100.013408" target="_blank" rel="noopener">High-intensity two-frequency photoassociation spectroscopy of a weakly bound molecular state: Theory and experiment.</a> <span class="venue">Phys. Rev. A 100, 013408 (2019).</span></li>
-            <li><span class="me">J. A. Aman</span>, J. C. Hill, R. Ding, W. Y. Kon, K. R. A. Hazzard, T. C. Killian. <a class="pt" href="https://doi.org/10.1103/PhysRevA.98.053441" target="_blank" rel="noopener">Photoassociative spectroscopy of a halo molecule in <sup>86</sup>Sr.</a> <span class="venue">Phys. Rev. A 98, 053441 (2018).</span></li>
-            <li>B. J. DeSalvo, <span class="me">J. A. Aman</span>, C. Gaul, T. Pohl, S. Yoshida, J. Burgdörfer, K. R. A. Hazzard, F. B. Dunning, T. C. Killian. <a class="pt" href="https://doi.org/10.1103/PhysRevA.93.022709" target="_blank" rel="noopener">Rydberg-blockade effects in Autler-Townes spectra of ultracold strontium.</a> <span class="venue">Phys. Rev. A 93, 022709 (2016).</span></li>
-            <li><span class="me">J. A. Aman</span>, B. J. DeSalvo, F. B. Dunning, T. C. Killian, S. Yoshida, J. Burgdörfer. <a class="pt" href="https://doi.org/10.1103/PhysRevA.93.043425" target="_blank" rel="noopener">Trap losses induced by near-resonant Rydberg dressing of cold atomic gases.</a> <span class="venue">Phys. Rev. A 93, 043425 (2016).</span></li>
-            <li>C. Gaul, B. J. DeSalvo, <span class="me">J. A. Aman</span>, F. B. Dunning, T. C. Killian, T. Pohl. <a class="pt" href="https://doi.org/10.1103/PhysRevLett.116.243001" target="_blank" rel="noopener">Resonant Rydberg dressing of alkaline-earth atoms via electromagnetically induced transparency.</a> <span class="venue">Phys. Rev. Lett. 116, 243001 (2016).</span></li>
-            <li>B. J. DeSalvo, <span class="me">J. A. Aman</span>, F. B. Dunning, T. C. Killian, H. R. Sadeghpour, S. Yoshida, J. Burgdörfer. <a class="pt" href="https://doi.org/10.1103/PhysRevA.92.031403" target="_blank" rel="noopener">Ultra-long-range Rydberg molecules in a divalent atomic system.</a> <span class="venue">Phys. Rev. A 92, 031403 (2015).</span></li>
-          </ol>
-          <p class="pubs-more"><a href="https://repository.rice.edu/collections/2d5ae93b-6822-4618-9977-6da99aa38e95/search?query=aman&amp;f.author=Aman,%20J.A.,equals" target="_blank" rel="noopener">Browse the physics record on Rice's research repository →</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================== BEYOND -->
-    <section id="beyond" aria-labelledby="beyond-title">
-      <div class="wrap">
-        <p class="eyebrow">Beyond Work</p>
-        <h2 class="section-title" id="beyond-title">Off the keyboard.</h2>
-        <div class="beyond-grid" style="margin-top: 2.5rem;">
-
-          <div class="beyond-card reveal">
-            <div class="ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 17.5 9.5 8H5m9 9.5L9.5 8m4.5 9.5 3-7h2.5M9.5 8 8 5.5H6"/></svg>
-            </div>
-            <h3>Cycling</h3>
-            <p>Outside the day job, I race criteriums and spend a lot of weekends putting in long road miles. A hard effort with nothing to think about but the next pedal stroke clears my head better than anything.</p>
-          </div>
-
-          <div class="beyond-card reveal">
-            <div class="ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1A10 10 0 0 1 4.9 4.9"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><circle cx="12" cy="12" r="2"/></svg>
-            </div>
-            <h3>Amateur Radio</h3>
-            <p>I'm a licensed ham radio operator, call sign <strong>KD5UJC</strong>. It still amazes me that a bit of wire and a few watts can put you in touch with a stranger on the other side of the planet.</p>
-          </div>
-
-          <div class="beyond-card reveal">
-            <div class="ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14c4.5 0 8-1.8 8-4s-3.5-4-8-4-8 1.8-8 4 3.5 4 8 4z"/><path d="M4 10v4c0 2.2 3.5 4 8 4s8-1.8 8-4v-4"/><path d="M12 14v6"/></svg>
-            </div>
-            <h3>Teaching &amp; Mentoring</h3>
-            <p>Teaching is the part I would never give up. I did it formally at Rice, and I still do it whenever an engineer is wrestling a distributed system into their head. The real test of understanding something is whether you can make it simple.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= CONTACT -->
-    <section id="contact" class="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <p class="eyebrow" style="justify-content:center;">Contact</p>
-        <h2 class="section-title" id="contact-title">Start a conversation.</h2>
-        <p class="section-intro">If you're working on consensus, cryptography, or secure distributed systems, or you just want to compare notes on a hard problem, I'd love to hear from you.</p>
-        <div class="contact-actions">
-          <a class="btn btn-primary js-email" data-e="amFtZXMuYW1hbi5waGQrbGFuZGluZ0BnbWFpbC5jb20=" href="#">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
-            <span class="js-email-text">Email me</span>
-          </a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/dr-james-aman/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        </div>
-        <div class="secure-contact">
-          <span class="secure-label">Prefer encrypted?</span>
-          <code class="gpg-fp" title="GPG key fingerprint">DBE1 8C83 9E74 B338 F859 69D5 A199 16A3 D6D8 75D7</code>
-          <span class="secure-links">
-            <a href="https://keybase.io/scasplte2" target="_blank" rel="noopener">Verify on Keybase</a>
-            <span class="dot" aria-hidden="true">·</span>
-            <a href="https://github.com/scasplte2.gpg" target="_blank" rel="noopener">Download public key</a>
-          </span>
+          <p>© <span id="year">2026</span> James Aman</p>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- ========================================================== FOOTER -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <div class="who">James Aman, Ph.D.</div>
-        <div class="note">Protocol engineer · researcher · educator</div>
-      </div>
-      <div class="socials" aria-label="Profiles">
-        <a href="https://github.com/scasplte2" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.8 1.08.8 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/dr-james-aman/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0z"/></svg>
-        </a>
-        <a href="https://x.com/scasplte2" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.66l7.73-8.84L1.24 2.25h6.82l4.71 6.23 5.47-6.23zm-1.16 17.52h1.83L7.01 4.13H5.04l12.04 15.64z"/></svg>
-        </a>
-        <a href="https://keybase.io/scasplte2" target="_blank" rel="noopener" aria-label="Keybase" title="Keybase">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.445 21.372a.953.953 0 1 1-.955-.954c.524 0 .951.43.951.955m5.923-.001a.953.953 0 1 1-.958-.954c.526 0 .954.43.954.955m4.544-9.16l-.156-.204c-.046-.06-.096-.116-.143-.175-.045-.06-.094-.113-.141-.169-.104-.12-.21-.239-.32-.359l-.075-.08-.091-.099-.135-.13c-.015-.019-.032-.035-.05-.054a10.87 10.87 0 0 0-3.955-2.504l-.23-.078.035-.083a4.109 4.109 0 0 0-.12-3.255 4.11 4.11 0 0 0-2.438-2.16c-.656-.216-1.23-.319-1.712-.305-.033-.105-.1-.577.496-1.848L10.662 0l-.287.399c-.33.455-.648.895-.945 1.328a1.857 1.857 0 0 0-1.245-.58L6.79 1.061h-.012c-.033-.003-.07-.003-.104-.003-.99 0-1.81.771-1.87 1.755l-.088 1.402v.003a1.876 1.876 0 0 0 1.755 1.98l1.002.06c-.065.84.073 1.62.405 2.306a11.28 11.28 0 0 0-3.66 2.484C.912 14.392.912 18.052.912 20.995v1.775l1.305-1.387c.266.93.652 1.807 1.145 2.615H5.06a9.197 9.197 0 0 1-1.68-3.848l1.913-2.03-.985 3.09 1.74-1.267c3.075-2.234 6.745-2.75 10.91-1.53 1.806.533 3.56.04 4.474-1.256l.104-.165c.09.498.14.998.14 1.496 0 1.563-.254 3.687-1.38 5.512h1.612c.776-1.563 1.181-3.432 1.181-5.512-.001-2.2-.786-4.421-2.184-6.274zM8.894 6.192c.122-1.002.577-1.949 1.23-2.97a1.36 1.36 0 0 0 1.283.749c.216-.008.604.025 1.233.232a2.706 2.706 0 0 1 1.608 1.425c.322.681.349 1.442.079 2.15a2.69 2.69 0 0 1-.806 1.108l-.408-.502-.002-.003a1.468 1.468 0 0 0-2.06-.205c-.334.27-.514.66-.534 1.058-1.2-.54-1.8-1.643-1.628-3.04zm4.304 5.11l-.52.425a.228.228 0 0 1-.323-.032l-.11-.135a.238.238 0 0 1 .034-.334l.51-.42-1.056-1.299a.307.307 0 0 1 .044-.436.303.303 0 0 1 .435.041l2.963 3.646a.309.309 0 0 1-.168.499.315.315 0 0 1-.31-.104l-.295-.365-1.045.854a.244.244 0 0 1-.154.055.237.237 0 0 1-.186-.09l-.477-.58a.24.24 0 0 1 .035-.335l1.05-.858-.425-.533zM7.752 4.866l-1.196-.075a.463.463 0 0 1-.435-.488l.09-1.4a.462.462 0 0 1 .461-.437h.024l1.401.091a.459.459 0 0 1 .433.488l-.007.101a9.27 9.27 0 0 0-.773 1.72zm12.525 11.482c-.565.805-1.687 1.08-2.924.718-3.886-1.141-7.397-.903-10.469.7l1.636-5.122-5.29 5.609c.098-3.762 2.452-6.967 5.757-8.312.471.373 1.034.66 1.673.841.16.044.322.074.48.102a1.41 1.41 0 0 0 .21 1.408l.075.09c-.172.45-.105.975.221 1.374l.476.582a1.39 1.39 0 0 0 1.079.513c.32 0 .635-.111.886-.314l.285-.232c.174.074.367.113.566.113a1.45 1.45 0 0 0 .928-.326c.623-.51.72-1.435.209-2.06l-1.67-2.057a4.07 4.07 0 0 0 .408-.38c.135.036.27.077.4.12.266.096.533.197.795.314a9.55 9.55 0 0 1 2.77 1.897c.03.03.06.055.086.083l.17.176c.038.039.076.079.11.12.08.085.16.175.24.267l.126.15c.045.053.086.104.13.16l.114.15c.04.05.079.102.117.154.838 1.149.987 2.329.404 3.157v.005zM7.718 4.115l-.835-.05.053-.836.834.051z"/></svg>
-        </a>
-        <a class="js-email" data-e="amFtZXMuYW1hbi5waGQrbGFuZGluZ0BnbWFpbC5jb20=" href="#" aria-label="Email" title="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
-        </a>
-      </div>
-    </div>
-    <div class="wrap" style="margin-top:1.4rem;">
-      <p class="note">© <span id="year">2026</span> James Aman. Hosted on GitHub Pages.</p>
-    </div>
-  </footer>
 
   <script src="script.js"></script>
 </body>
